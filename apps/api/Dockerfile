@@ -5,7 +5,8 @@ RUN corepack enable
 WORKDIR /repo
 COPY . .
 RUN pnpm install --frozen-lockfile
-RUN pnpm --filter @radar/db generate \
+# Prisma reads the URL while generating types. No database connection is needed.
+RUN DATABASE_URL=postgresql://localhost:5432/radar_build pnpm --filter @radar/db generate \
  && pnpm --filter @radar/contracts build \
  && pnpm --filter @radar/db build \
  && pnpm --filter @radar/api build
